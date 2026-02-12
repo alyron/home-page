@@ -1,8 +1,11 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-CN">
 <head>
-    <title>alyr</title>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Alyr的个人主页">
+    <link rel="icon" href="data:,">
+    <title>alyr</title>
     <style>
         * {
             margin: 0;
@@ -11,33 +14,112 @@
         }
 
         body {
+            min-height: 100vh;
             background-image: url('img/bg.jpg');
             background-repeat: no-repeat;
             background-size: cover;
+            background-position: center;
+            padding-bottom: 60px;
+        }
+
+        #content {
+            min-height: calc(100vh - 60px);
         }
 
         #footer {
             position: fixed;
             bottom: 0;
+            left: 0;
             width: 100%;
             text-align: center;
             background-color: rgba(0, 0, 0, 0.5);
             color: white;
             line-height: 60px;
+            font-size: 14px;
+            z-index: 1000;
+        }
+
+        #footer a {
+            color: white;
+            text-decoration: none;
+        }
+
+        #footer img {
+            width: 16px;
+            height: 16px;
+            vertical-align: middle;
+            margin: 0 5px;
+        }
+
+        /* 移动端优化 */
+        @media (max-width: 768px) {
+            #footer {
+                font-size: 12px;
+                line-height: 50px;
+                padding: 0 10px;
+            }
+
+            #footer img {
+                width: 14px;
+                height: 14px;
+            }
+
+            body {
+                padding-bottom: 50px;
+            }
+
+            #content {
+                min-height: calc(100vh - 50px);
+            }
+        }
+
+        /* 小屏幕设备 */
+        @media (max-width: 480px) {
+            #footer {
+                font-size: 10px;
+                line-height: 44px;
+                padding: 0 5px;
+            }
+
+        #footer a {
+            display: inline-block;
+            margin: 0 3px;
+        }
+
+        #footer .beian-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 5px;
+        }
+
+            #footer img {
+                width: 12px;
+                height: 12px;
+            }
+
+            body {
+                padding-bottom: 44px;
+            }
+
+            #content {
+                min-height: calc(100vh - 44px);
+            }
         }
     </style>
 </head>
 <body>
 <div id="content">
-    <!-- 在这里添加你的网站内容 -->
 </div>
 
 <div id="footer">
-    <img src="img/psicon.png" alt="icon description" style="display: inline; margin: 0 5px; width: 16px;">
-    <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402054168" style="color: white;" rel="noreferrer"
-       target="_blank">京公网安备11011402054168号</a>
-    &nbsp;
-    <a href="https://beian.miit.gov.cn" style="color: white;">京ICP备2024071156号</a>
+    <div class="beian-wrapper">
+        <img src="img/psicon.png" alt="icon">
+        <a href="https://beian.mps.gov.cn/#/query/webSearch?code=11011402054168" rel="noreferrer" target="_blank">京公网安备11011402054168号</a>
+        <span>&nbsp;</span>
+        <a href="https://beian.miit.gov.cn">京ICP备2024071156号</a>
+    </div>
 </div>
 </body>
 </html>
